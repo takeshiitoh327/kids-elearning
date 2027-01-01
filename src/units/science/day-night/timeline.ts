@@ -10,10 +10,10 @@ export function hourAtPosition(x: number, trackWidth: number): number {
   return Math.min(LAST_HOUR, Math.max(0, (x / trackWidth) * 24))
 }
 
-/** 24 小時的時間軸。拖動或點一下時，用 onChange 通知想去的時間。 */
+/** 24 小時的時間軸。拖動或點一下時，用 onChange 通知想去的時間；onHold 通知手指按下或放開。 */
 export function createTimeline(
   container: HTMLElement,
-  onChange: (hour: number) => void,
+  { onChange, onHold }: { onChange: (hour: number) => void; onHold: (holding: boolean) => void },
 ): { update: (hour: number) => void } {
   container.innerHTML = `
     <div class="timeline-bar">
@@ -46,9 +46,12 @@ export function createTimeline(
     if (activePointer !== null || event.button !== 0) return
     activePointer = event.pointerId
     bar.setPointerCapture(event.pointerId)
-    if (handle.contains(event.target as Node)) {
-      const rect = handle.getBoundingClientRect()
-      grabOffset = event.clientX - (rect.left + rect.width / 2)
+    onHold(true)
+    // 用距離判斷有沒有按到把手。手機會把旁邊的觸控吸到把手上，不能看 event.target
+    const rect = handle.getBoundingClientRect()
+    const offset = event.clientX - (rect.left + rect.width / 2)
+    if (Math.abs(offset) <= rect.width / 2) {
+      grabOffset = offset
     } else {
       grabOffset = 0
       moveTo(event.clientX)
@@ -58,7 +61,9 @@ export function createTimeline(
     if (event.pointerId === activePointer) moveTo(event.clientX)
   })
   const end = (event: PointerEvent) => {
-    if (event.pointerId === activePointer) activePointer = null
+    if (event.pointerId !== activePointer) return
+    activePointer = null
+    onHold(false)
   }
   bar.addEventListener('pointerup', end)
   bar.addEventListener('pointercancel', end)

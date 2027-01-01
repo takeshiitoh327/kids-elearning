@@ -49,3 +49,42 @@ body {
   margin: 0;
   font-size: 28px;
 }
+
+/* 注音直排在字的右邊，聲調在最後一個注音的右上方 */
+.zi {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+ruby {
+  display: inline-flex;
+  align-items: center;
+  /* 右邊留給聲調 */
+  padding-right: 0.16em;
+}
+
+ruby rt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.4em;
+  font-weight: 600;
+  line-height: 1;
+}
+
+ruby rt i {
+  font-style: normal;
+}
+
+ruby rt .light {
+  height: 0.5em;
+}
+
+ruby rt b {
+  position: absolute;
+  bottom: 0.55em;
+  left: 0.92em;
+  font-weight: 700;
+}
