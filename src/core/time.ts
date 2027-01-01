@@ -41,3 +41,17 @@ export function globeRotation(taiwanHour: number): number {
 export function radiansToHours(radians: number): number {
   return (radians * 12) / Math.PI
 }
+
+/**
+ * 從目前時間平順地靠近目標時間，回傳這一格畫面的新時間。
+ * 不會跨過午夜，方向和時間軸把手移動的方向一致。夠近時直接等於目標。
+ */
+export function approachHour(
+  hour: number,
+  target: number,
+  elapsedMs: number,
+  easeMs: number,
+): number {
+  const next = target + (hour - target) * Math.exp(-elapsedMs / easeMs)
+  return Math.abs(next - target) < 0.01 ? target : next
+}

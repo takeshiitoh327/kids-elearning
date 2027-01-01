@@ -17,7 +17,7 @@
 - 取得方式：npm 套件 [`world-atlas`](https://www.npmjs.com/package/world-atlas) 2.0.2 的 `land-10m.json`（套件授權 ISC）
 - 使用規定：[Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 為公眾領域（public domain）
 
-### 太陽圖示、網站圖示
+### 太陽、月亮、窗外風景、按鈕與網站圖示
 
 - 本專案自行繪製
 
