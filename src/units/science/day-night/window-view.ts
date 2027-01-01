@@ -1,4 +1,6 @@
 import { formatHour } from '../../../core/clock'
+import { rubyHtml } from '../../../core/zhuyin'
+import { setRuby } from '../../../ui/ruby'
 import { skyAt, type Rgb } from './sky'
 
 const HORIZON_Y = 78
@@ -24,7 +26,7 @@ const css = ([r, g, b]: Rgb) => `rgb(${r} ${g} ${b})`
 /** 「台灣的窗外」小視窗。面向南方，所以太陽從左邊（東）升起、右邊（西）落下。 */
 export function createWindowView(container: HTMLElement): { update: (hour: number) => void } {
   container.innerHTML = `
-    <p class="window-title">台灣的窗外</p>
+    <p class="window-title">${rubyHtml('台灣的窗外')}</p>
     <svg class="window-sky" viewBox="0 0 150 100" role="img">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="0.8">
@@ -79,8 +81,7 @@ export function createWindowView(container: HTMLElement): { update: (hour: numbe
       sun.setAttribute('transform', `translate(${x} ${y})`)
       sun.setAttribute('visibility', sky.sunAltitude > -0.3 ? 'visible' : 'hidden')
 
-      const text = formatHour(hour)
-      if (time.textContent !== text) time.textContent = text
+      setRuby(time, formatHour(hour))
       svg.setAttribute('aria-label', `台灣現在的天空：${sky.phase}`)
     },
   }
